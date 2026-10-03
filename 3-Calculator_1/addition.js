@@ -22,7 +22,7 @@ const addition = (req, res) => {
     console.log(sum);
     res.statusCode = 302;
     res.setHeader("Content-type", "text/html");
-    res.write(`<h1>Result of your additon is ${sum}`);
+    res.write(`<h1>Result of your additon is ${sum} </h1>`);
     res.end();
   });
 };
