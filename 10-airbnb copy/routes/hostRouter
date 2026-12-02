@@ -1,0 +1,25 @@
+//Core Modules
+const path = require('path');
+
+//External Modules
+const express = require('express');
+const hostRouter = express.Router();
+
+//Internal Modules
+const rootDir = require('../utils/pathUtil');
+
+const registeredHomes = [];
+
+hostRouter.get("/add-home", (req, res, next) => {
+  res.sendFile(path.join(rootDir, "views", "addHome.html"));
+});
+
+hostRouter.post("/add-home", (req, res, next) => {
+  registeredHomes.push({homeName: req.body.homeName});
+  console.log("Added home = ", req.body.homeName);
+  res.sendFile(path.join(rootDir,"views","homeAdded.html"));
+});
+
+
+exports.hostRouter = hostRouter;
+exports.registeredHomes = registeredHomes;
